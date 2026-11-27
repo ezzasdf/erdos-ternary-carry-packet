@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Erdős ternary carry-packet obstruction"
+  description: >-
+    For every integer s ≥ 2 there is no k with 1 + 3^s = 2^k. Modulo 8 the powers
+    of 3 alternate between 1 and 3, so 1 + 3^s is always 2 or 4 mod 8, whereas
+    2^k is 0 mod 8 once k ≥ 3; hence k < 3, but 1 + 3^s ≥ 10 for s ≥ 2. This is the
+    "carry packet" obstruction that rules out the recurrence of a carry-absorbing
+    packet at separated ternary scales in the analysis of the Erdős ternary digit
+    conjecture.
+  authors:
+    - "Ezzeldin Ashraf Mohamed Shafey Wahba"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ezzeldin Ashraf Mohamed Shafey Wahba"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A63", "11D61"]
+
+sources:
+  - title: >-
+      The Erdős Ternary Digit Conjecture: Rooted Repunit Trees, 3-Adic Dynamics,
+      Archimedean Decoupling, and the Negative-Power Duality
+    authors:
+      - "Ezzeldin Ashraf Mohamed Shafey Wahba"
+    type: preprint
+    location: "https://github.com/ezzasdf/erdos-problem-engine"
+    relationship: formalizes
+    note: >-
+      Section 5 proves the mod-8 non-recurrence of carry packets and states this
+      lemma; the Lean proof here is adapted from the author's development.
+  - title: "Some unconventional problems in number theory"
+    authors:
+      - "Paul Erdős"
+    id: "doi:10.1080/0025570X.1979.11976757"
+    type: article
+    location: "Mathematics Magazine 52 (1979), 67-70"
+    relationship: background
+    note: "Source of the ternary digit conjecture that motivates the obstruction."
+
+related_formalizations:
+  - id: "https://github.com/ezzasdf/erdos-problem-engine"
+    relationship: adapts
+    note: >-
+      The author's Lean 4 development contains this lemma as
+      `ErdosTernary.RepunitCarryPacket.pow3_add_one_ne_pow2` together with the
+      surrounding theory; this entry isolates the statement and proof.
+
+status:
+  scope: >-
+    Formalised: for all s ≥ 2 and all k, 1 + 3^s ≠ 2^k. Not formalised: the Erdős
+    ternary digit conjecture itself, and the surrounding tree and 3-adic theory.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["DeepSeek V4.1 Flash"]
+      framework: "OpenCode"
+      tool_setup: >-
+        Statement and proof adapted from the author's Lean 4 development; elaborated
+        with Lean 4.35.0-rc2 and Mathlib, and checked with Comparator.
+      cost:
+        wall_time: "under one hour"
+        spend_usd: "not tracked"
+        hardware: "Linux SSH host"
+      prompting_notes: >-
+        The agent was asked to isolate a short, self-contained theorem from the
+        author's development and produce a Challenge/Solution pair with matching
+        statements.
+  spend_usd: "not tracked"
+  notes: >-
+    The author directed the work and reviewed the statement; the proof was
+    assembled by an agent from the existing development and machine-checked.
+
+fidelity:
+  divergences: "None known. The Lean statement is the literal number-theoretic claim."
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement was reviewed by the author; correctness is established by Lean
+    and Comparator rather than by independent mathematical refereeing.
+
+alignment:
+  namespace: "ErdosTernaryCarryPacket"
+  statements:
+    - source: "Section 5, mod-8 non-recurrence of carry packets"
+      lean: "ErdosTernaryCarryPacket.main_result"
+      module: "Solution"
+      status: "proved"
+      note: "Same statement as the Challenge declaration; proof by reduction modulo 8."
+
+acknowledgements: >-
+  The Mathlib community, and the PalomarTemplate project for the submission layout.
