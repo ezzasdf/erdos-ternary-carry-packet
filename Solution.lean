@@ -82,7 +82,7 @@ theorem exists_coset13_between {A B : ℕ} (h : A + 6 ≤ B) :
   refine ⟨by omega, by omega, hcoset⟩
 
 /-- The base-3 digit produced by residue x < 2^n in the expansion of 1/2^n. -/
-def ErdosTernaryCarryPacket.digit3OfResidue (n x : ℕ) : ℕ :=
+def digit3OfResidue (n x : ℕ) : ℕ :=
   (3 * x) / (2 ^ n)
 
 /-- The lower threshold for residue x to produce digit 2 in base 3:
@@ -327,8 +327,8 @@ theorem no_digit2_at_n3 (k : ℕ) : digit3OfResidue 3 (3 ^ k % 8) ≠ 2 := by
     rw [h]; decide
 
 /-- The Negative-Power Theorem: For all n ≥ 4, the ternary expansion of 1/2^n contains digit 2. -/
-theorem ErdosTernaryCarryPacket.main_result (n : ℕ) (hn : 4 ≤ n) :
-    ∃ k : ℕ, ErdosTernaryCarryPacket.digit3OfResidue n (3 ^ k % 2 ^ n) = 2 := by
+theorem main_result (n : ℕ) (hn : 4 ≤ n) :
+    ∃ k : ℕ, digit3OfResidue n (3 ^ k % 2 ^ n) = 2 := by
   rcases eq_or_lt_of_le hn with rfl | hgt
   · use 3
     exact digit3_two_at_n4

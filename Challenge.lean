@@ -26,11 +26,15 @@ Source: E. A. M. S. Wahba, *The Erdős Ternary Digit Conjecture: Rooted Repunit 
 3-Adic Dynamics, Archimedean Decoupling, and the Negative-Power Duality* (preprint, 2026), Theorem 4.1.
 -/
 
+namespace ErdosTernaryCarryPacket
+
 /-- The base-3 digit produced by residue x < 2^n in the expansion of 1/2^n. -/
-def ErdosTernaryCarryPacket.digit3OfResidue (n x : ℕ) : ℕ :=
+def digit3OfResidue (n x : ℕ) : ℕ :=
   (3 * x) / (2 ^ n)
 
 /-- The Negative-Power Theorem: For all n ≥ 4, the ternary expansion of 1/2^n contains digit 2. -/
-theorem ErdosTernaryCarryPacket.main_result (n : ℕ) (hn : 4 ≤ n) :
-    ∃ k : ℕ, ErdosTernaryCarryPacket.digit3OfResidue n (3 ^ k % 2 ^ n) = 2 := by
+theorem main_result (n : ℕ) (hn : 4 ≤ n) :
+    ∃ k : ℕ, digit3OfResidue n (3 ^ k % 2 ^ n) = 2 := by
   sorry
+
+end ErdosTernaryCarryPacket
