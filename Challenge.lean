@@ -1,6 +1,6 @@
 module
 
-public import ErdosTernaryCarryPacket
+public import Mathlib
 
 public section
 
